@@ -1,4 +1,4 @@
- =====================================
+// =====================================
 // FUTURE TECH GLOBAL
 // Complete Language & Order System
 // =====================================
@@ -110,12 +110,6 @@ function changeLanguage() {
     });
   }
 
-  const emailButton = document.querySelector('a[href^="mailto:"]');
-
-  if (emailButton) {
-    emailButton.textContent = isUrdu ? "ای میل کریں" : "Email Us";
-  }
-
   const whatsappButton = document.querySelector('a[href*="wa.me/"]');
 
   if (whatsappButton) {
@@ -134,7 +128,7 @@ function changeLanguage() {
 
   if (orderNote) {
     orderNote.textContent = isUrdu
-      ? "آرڈر واٹس ایپ میں کھلے گا۔ اسے بھیجنے کے لیے Send دبائیں۔"
+      ? "آرڈر واٹس ایپ میں کھلے گا۔ بھیجنے کے لیے Send دبائیں۔"
       : "Your order will open in WhatsApp. Press Send to submit it.";
   }
 
