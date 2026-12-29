@@ -1,11 +1,17 @@
+// =====================================
 // FUTURE TECH GLOBAL
-// English and Urdu Language System
+// Complete Language & Order System
+// =====================================
 
 const languageBtn = document.getElementById("languageBtn");
 const orderForm = document.getElementById("orderForm");
 
 let currentLanguage = "en";
 
+// WhatsApp Business Number
+const whatsappNumber = "923299052001";
+
+// Form translations
 const translations = {
   customerName: {
     en: "Your Full Name",
@@ -29,6 +35,7 @@ const translations = {
   }
 };
 
+// Service translations
 const serviceTranslations = {
   "": {
     en: "Select a Service",
@@ -64,7 +71,10 @@ const serviceTranslations = {
   }
 };
 
-// Change website language
+// =====================================
+// LANGUAGE CHANGE FUNCTION
+// =====================================
+
 function changeLanguage() {
 
   currentLanguage =
@@ -77,7 +87,7 @@ function changeLanguage() {
 
   document.body.classList.toggle("urdu", isUrdu);
 
-  // Translate all text elements
+  // Translate website text
   document.querySelectorAll("[data-en][data-ur]").forEach(element => {
 
     element.textContent = element.dataset[currentLanguage];
@@ -114,19 +124,20 @@ function changeLanguage() {
 
   }
 
-  // Translate contact buttons
+  // Translate email button
   const emailButton = document.querySelector(
     'a[href^="mailto:"]'
-  );
-
-  const whatsappButton = document.querySelector(
-    'a[href*="wa.me/"]'
   );
 
   if (emailButton) {
     emailButton.textContent =
       isUrdu ? "ای میل کریں" : "Email Us";
   }
+
+  // Translate WhatsApp contact button
+  const whatsappButton = document.querySelector(
+    'a[href*="wa.me/"]'
+  );
 
   if (whatsappButton) {
     whatsappButton.textContent =
@@ -156,24 +167,32 @@ function changeLanguage() {
   }
 
   // Language button
-  languageBtn.textContent =
-    isUrdu ? "English" : "اردو";
+  if (languageBtn) {
+    languageBtn.textContent =
+      isUrdu ? "English" : "اردو";
+  }
 
 }
 
-// Language button event
+// Language button click
 if (languageBtn) {
   languageBtn.addEventListener("click", changeLanguage);
 }
 
-// Current year
+// =====================================
+// CURRENT YEAR
+// =====================================
+
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-// WhatsApp order system
+// =====================================
+// WHATSAPP ORDER SYSTEM
+// =====================================
+
 if (orderForm) {
 
   orderForm.addEventListener("submit", function(event) {
@@ -198,6 +217,19 @@ if (orderForm) {
     const details =
       document.getElementById("projectDetails").value.trim();
 
+    // Check required information
+    if (!name || !phone || !service || !budget) {
+
+      alert(
+        currentLanguage === "ur"
+          ? "براہ کرم تمام ضروری معلومات درج کریں۔"
+          : "Please fill in all required fields."
+      );
+
+      return;
+    }
+
+    // Create order message
     const message =
       "NEW PROJECT ORDER - FUTURE TECH GLOBAL\n\n" +
       "Name: " + name + "\n" +
@@ -207,14 +239,14 @@ if (orderForm) {
       "Budget: " + budget + "\n" +
       "Project Details: " + details;
 
-    const whatsappNumber = "923299052001";
-
+    // Create WhatsApp URL
     const whatsappURL =
       "https://wa.me/" +
       whatsappNumber +
       "?text=" +
       encodeURIComponent(message);
 
+    // Open WhatsApp
     window.open(whatsappURL, "_blank");
 
   });
