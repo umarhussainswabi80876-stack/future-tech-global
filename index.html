@@ -1,196 +1,162 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FUTURE TECH GLOBAL — Building Tomorrow With Technology.">
-  <title>FUTURE TECH GLOBAL | Building Tomorrow With Technology</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+// =====================================
+// FUTURE TECH GLOBAL
+// Complete Website System
+// =====================================
 
-<body>
+const whatsappNumber = "923299052001";
 
-<header class="site-header">
-  <a class="brand" href="#home">
-    <span class="brand-mark">FT</span>
-    <span>FUTURE TECH <b>GLOBAL</b></span>
-  </a>
+let currentLanguage = "en";
 
-  <nav>
-    <a href="#about" data-en="About" data-ur="تعارف">About</a>
-    <a href="#services" data-en="Services" data-ur="خدمات">Services</a>
-    <a href="#team" data-en="Team" data-ur="ٹیم">Team</a>
-    <a href="#order" data-en="Order" data-ur="آرڈر">Order</a>
-    <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
-  </nav>
+// =====================================
+// LANGUAGE SYSTEM
+// =====================================
 
-  <button id="languageBtn" class="language-btn" type="button">اردو</button>
-</header>
+const languageBtn = document.getElementById("languageBtn");
 
-<main>
+const translations = {
+  customerName: {
+    en: "Your Full Name",
+    ur: "آپ کا مکمل نام"
+  },
+  companyName: {
+    en: "Company / Business Name",
+    ur: "کمپنی یا کاروبار کا نام"
+  },
+  customerPhone: {
+    en: "Your WhatsApp Number",
+    ur: "آپ کا واٹس ایپ نمبر"
+  },
+  budget: {
+    en: "Your Budget (e.g. PKR 5000)",
+    ur: "آپ کا بجٹ"
+  },
+  projectDetails: {
+    en: "Describe your project (optional)",
+    ur: "اپنے پراجیکٹ کی تفصیل"
+  }
+};
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <p class="eyebrow" data-en="A technology team with a global vision" data-ur="عالمی وژن رکھنے والی ٹیکنالوجی ٹیم">A technology team with a global vision</p>
+const serviceTranslations = {
+  "": ["Select a Service", "سروس منتخب کریں"],
+  "Website Development": ["Website Development", "ویب سائٹ ڈویلپمنٹ"],
+  "Software Development": ["Software Development", "سافٹ ویئر ڈویلپمنٹ"],
+  "AI Development": ["AI Development", "مصنوعی ذہانت"],
+  "Graphic Design": ["Graphic Design", "گرافک ڈیزائن"],
+  "Video Editing": ["Video Editing", "ویڈیو ایڈیٹنگ"],
+  "Digital Marketing": ["Digital Marketing", "ڈیجیٹل مارکیٹنگ"],
+  "Other": ["Other", "دیگر"]
+};
 
-    <h1 data-en="Building Tomorrow With Technology" data-ur="ٹیکنالوجی کے ذریعے کل کی تعمیر">Building Tomorrow With Technology</h1>
+function changeLanguage() {
 
-    <p class="hero-copy" data-en="We bring ideas to life through AI, software, websites and creative digital solutions." data-ur="ہم AI، سافٹ ویئر اور ویب سائٹس کے ذریعے خیالات کو حقیقت میں بدلتے ہیں۔">
-      We bring ideas to life through AI, software, websites and creative digital solutions.
-    </p>
+  currentLanguage = currentLanguage === "en" ? "ur" : "en";
 
-    <div class="hero-actions">
-      <a class="button primary" href="#services" data-en="Explore Services" data-ur="خدمات دیکھیں">Explore Services</a>
-      <a class="button secondary" href="#contact" data-en="Contact Us" data-ur="رابطہ کریں">Contact Us</a>
-    </div>
-  </div>
+  const isUrdu = currentLanguage === "ur";
 
-  <div class="hero-art" aria-hidden="true">
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
-    <div class="core">
-      <span>FTG</span>
-      <small>TECHNOLOGY</small>
-    </div>
-    <span class="floating-chip chip-one">AI</span>
-    <span class="floating-chip chip-two">&lt;/&gt;</span>
-    <span class="floating-chip chip-three">✦</span>
-  </div>
-</section>
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = isUrdu ? "rtl" : "ltr";
 
-<section class="section about" id="about">
-  <p class="eyebrow" data-en="Who we are" data-ur="ہم کون ہیں">Who we are</p>
-  <h2 data-en="Ideas into digital reality." data-ur="خیالات سے ڈیجیٹل حقیقت تک۔">Ideas into digital reality.</h2>
-  <p data-en="FUTURE TECH GLOBAL is an emerging technology initiative based in Pakistan, focused on helping people and businesses with practical digital solutions."
-     data-ur="FUTURE TECH GLOBAL پاکستان سے شروع کیا گیا ایک نیا ٹیکنالوجی منصوبہ ہے جو افراد اور کاروبار کو ڈیجیٹل حل فراہم کرنے پر توجہ دیتا ہے۔">
-    FUTURE TECH GLOBAL is an emerging technology initiative based in Pakistan, focused on helping people and businesses with practical digital solutions.
-  </p>
-</section>
+  document.body.classList.toggle("urdu", isUrdu);
 
-<section class="section services" id="services">
-  <p class="eyebrow" data-en="What we do" data-ur="ہم کیا کرتے ہیں">What we do</p>
-  <h2 data-en="Our Services" data-ur="ہماری خدمات">Our Services</h2>
+  document.querySelectorAll("[data-en][data-ur]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
 
-  <div class="cards">
-    <article class="card">
-      <span>✧</span>
-      <h3 data-en="AI Development" data-ur="مصنوعی ذہانت">AI Development</h3>
-      <p data-en="Useful AI-powered tools and automation ideas." data-ur="کارآمد AI ٹولز اور خودکار نظام۔">Useful AI-powered tools and automation ideas.</p>
-    </article>
+  Object.keys(translations).forEach(id => {
+    const element = document.getElementById(id);
 
-    <article class="card">
-      <span>⌘</span>
-      <h3 data-en="Software Development" data-ur="سافٹ ویئر ڈویلپمنٹ">Software Development</h3>
-      <p data-en="Simple, reliable software for real needs." data-ur="حقیقی ضروریات کے لیے آسان سافٹ ویئر۔">Simple, reliable software for real needs.</p>
-    </article>
+    if (element) {
+      element.placeholder = translations[id][currentLanguage];
+    }
+  });
 
-    <article class="card">
-      <span>▣</span>
-      <h3 data-en="Website Development" data-ur="ویب سائٹ ڈویلپمنٹ">Website Development</h3>
-      <p data-en="Responsive websites for people and businesses." data-ur="افراد اور کاروبار کے لیے ویب سائٹس۔">Responsive websites for people and businesses.</p>
-    </article>
+  const service = document.getElementById("service");
 
-    <article class="card">
-      <span>▶</span>
-      <h3 data-en="Video Editing" data-ur="ویڈیو ایڈیٹنگ">Video Editing</h3>
-      <p data-en="Clear, engaging edits for digital content." data-ur="ڈیجیٹل مواد کے لیے ویڈیو ایڈیٹنگ۔">Clear, engaging edits for digital content.</p>
-    </article>
+  if (service) {
+    Array.from(service.options).forEach(option => {
+      const translation = serviceTranslations[option.value];
 
-    <article class="card">
-      <span>✎</span>
-      <h3 data-en="Graphic Design" data-ur="گرافک ڈیزائن">Graphic Design</h3>
-      <p data-en="Visual identities and social media graphics." data-ur="برانڈ اور سوشل میڈیا گرافکس۔">Visual identities and social media graphics.</p>
-    </article>
+      if (translation) {
+        option.textContent = translation[isUrdu ? 1 : 0];
+      }
+    });
+  }
 
-    <article class="card">
-      <span>↗</span>
-      <h3 data-en="Digital Marketing" data-ur="ڈیجیٹل مارکیٹنگ">Digital Marketing</h3>
-      <p data-en="Digital growth strategies and content support." data-ur="ڈیجیٹل ترقی کی حکمت عملی۔">Digital growth strategies and content support.</p>
-    </article>
-  </div>
-</section>
+  if (languageBtn) {
+    languageBtn.textContent = isUrdu ? "English" : "اردو";
+  }
+}
 
-<section class="section team" id="team">
-  <p class="eyebrow" data-en="Grow with us" data-ur="ہمارے ساتھ آگے بڑھیں">Grow with us</p>
-  <h2 data-en="Join Our Team" data-ur="ہماری ٹیم میں شامل ہوں">Join Our Team</h2>
-  <p data-en="We welcome skilled, responsible collaborators. Project scope, deadlines and payment shares must be agreed in writing before work begins."
-     data-ur="ہم ہنرمند اور ذمہ دار ساتھیوں کو خوش آمدید کہتے ہیں۔ کام شروع ہونے سے پہلے ذمہ داریاں، وقت اور ادائیگی تحریری طور پر طے ہوگی۔">
-    We welcome skilled, responsible collaborators. Project scope, deadlines and payment shares must be agreed in writing before work begins.
-  </p>
-</section>
+if (languageBtn) {
+  languageBtn.addEventListener("click", changeLanguage);
+}
 
-<section class="order-section" id="order">
-  <p class="eyebrow" data-en="Start your project" data-ur="اپنا پراجیکٹ شروع کریں">Start your project</p>
+// =====================================
+// CURRENT YEAR
+// =====================================
 
-  <h2 data-en="Place Your Order" data-ur="اپنا آرڈر بھیجیں">Place Your Order</h2>
+const yearElement = document.getElementById("year");
 
-  <p data-en="Tell us about your project and requirements."
-     data-ur="اپنے پراجیکٹ اور ضروریات کے بارے میں بتائیں۔">
-    Tell us about your project and requirements.
-  </p>
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
-  <form class="order-form" id="orderForm">
+// =====================================
+// WHATSAPP ORDER SYSTEM
+// =====================================
 
-    <input type="text" id="customerName" placeholder="Your Full Name" required>
+const orderForm = document.getElementById("orderForm");
 
-    <input type="text" id="companyName" placeholder="Company / Business Name">
+if (orderForm) {
 
-    <input type="tel" id="customerPhone" placeholder="Your WhatsApp Number" required>
+  orderForm.addEventListener("submit", function(event) {
 
-    <select id="service" required>
-      <option value="">Select a Service</option>
-      <option value="Website Development">Website Development</option>
-      <option value="Software Development">Software Development</option>
-      <option value="AI Development">AI Development</option>
-      <option value="Graphic Design">Graphic Design</option>
-      <option value="Video Editing">Video Editing</option>
-      <option value="Digital Marketing">Digital Marketing</option>
-      <option value="Other">Other</option>
-    </select>
+    event.preventDefault();
 
-    <input type="text" id="budget" placeholder="Your Budget (e.g. PKR 5000)" required>
+    const name = document.getElementById("customerName").value.trim();
 
-    <textarea id="projectDetails" placeholder="Describe your project (optional)"></textarea>
+    const company = document.getElementById("companyName").value.trim();
 
-    <button type="submit" class="button primary">
-      Send Order on WhatsApp
-    </button>
+    const phone = document.getElementById("customerPhone").value.trim();
 
-  </form>
+    const service = document.getElementById("service").value;
 
-  <p class="order-note">
-    Your WhatsApp app will open with your order details. You must press Send to submit your order.
-  </p>
-</section>
+    const budget = document.getElementById("budget").value.trim();
 
-<section class="contact" id="contact">
-  <p class="eyebrow" data-en="Let's talk" data-ur="بات کرتے ہیں">Let's talk</p>
+    const details = document.getElementById("projectDetails").value.trim();
 
-  <h2 data-en="Have an idea or a project?" data-ur="کیا آپ کے پاس کوئی خیال یا پراجیکٹ ہے؟">
-    Have an idea or a project?
-  </h2>
+    if (!name || !phone || !service || !budget) {
 
-  <p data-en="Tell us what you want to build. Contact us for more information."
-     data-ur="ہمیں بتائیں کہ آپ کیا بنانا چاہتے ہیں۔ مزید معلومات کے لیے رابطہ کریں۔">
-    Tell us what you want to build. Contact us for more information.
-  </p>
+      alert("Please fill in all required fields.");
 
-  <a class="button light" href="mailto:umarhussain.swabi80876@gmail.com">Email Us</a>
+      return;
+    }
 
-  <a class="button light" href="https://wa.me/923299052001" target="_blank" rel="noopener">WhatsApp Us</a>
+    const message =
+      "NEW PROJECT ORDER - FUTURE TECH GLOBAL\n\n" +
+      "Name: " + name + "\n" +
+      "Company: " + company + "\n" +
+      "Customer WhatsApp: " + phone + "\n" +
+      "Service: " + service + "\n" +
+      "Budget: " + budget + "\n" +
+      "Project Details: " + details;
 
-  <small>
-    Email: umarhussain.swabi80876@gmail.com
-  </small>
-</section>
+    const whatsappURL =
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      encodeURIComponent(message);
 
-</main>
+    alert("Opening WhatsApp. Please press Send to submit your order.");
 
-<footer>
-  <span>© <span id="year"></span> FUTURE TECH GLOBAL</span>
-  <span>Building Tomorrow With Technology</span>
-</footer>
+    window.location.href = whatsappURL;
 
-<script src="script.js"></script>
-</body>
-</html>
+  });
+
+} else {
+
+  console.error("ERROR: orderForm was not found!");
+
+}
+
+console.log("FUTURE TECH GLOBAL script.js loaded successfully!");
