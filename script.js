@@ -1,4 +1,3 @@
-```javascript
 // =====================================
 // FUTURE TECH GLOBAL
 // Complete Language & Order System
@@ -9,7 +8,6 @@ const orderForm = document.getElementById("orderForm");
 
 let currentLanguage = "en";
 
-// WhatsApp Number
 const whatsappNumber = "923299052001";
 
 // =====================================
@@ -79,7 +77,6 @@ const serviceTranslations = {
 // =====================================
 
 function changeLanguage() {
-
   currentLanguage = currentLanguage === "en" ? "ur" : "en";
 
   const isUrdu = currentLanguage === "ur";
@@ -168,4 +165,39 @@ if (orderForm) {
 
   orderForm.addEventListener("submit", function(event) {
 
-    event
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const company = document.getElementById("companyName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const service = document.getElementById("service").value;
+    const budget = document.getElementById("budget").value.trim();
+    const details = document.getElementById("projectDetails").value.trim();
+
+    if (!name || !phone || !service || !budget) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    const message =
+      "NEW PROJECT ORDER - FUTURE TECH GLOBAL\n\n" +
+      "Name: " + name + "\n" +
+      "Company: " + company + "\n" +
+      "Customer WhatsApp: " + phone + "\n" +
+      "Service: " + service + "\n" +
+      "Budget: " + budget + "\n" +
+      "Project Details: " + details;
+
+    const whatsappURL =
+      "https://wa.me/" + whatsappNumber +
+      "?text=" + encodeURIComponent(message);
+
+    window.location.href = whatsappURL;
+
+  });
+
+} else {
+  console.error("ERROR: orderForm was not found!");
+}
+
+console.log("FUTURE TECH GLOBAL script.js loaded successfully!");
