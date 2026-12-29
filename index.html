@@ -1,162 +1,112 @@
-// =====================================
-// FUTURE TECH GLOBAL
-// Complete Website System
-// =====================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUTURE TECH GLOBAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-const whatsappNumber = "923299052001";
+<body>
 
-let currentLanguage = "en";
+<header>
+  <h1>FUTURE TECH GLOBAL</h1>
+  <p>Building Tomorrow With Technology</p>
+  <button id="languageBtn">اردو</button>
+</header>
 
-// =====================================
-// LANGUAGE SYSTEM
-// =====================================
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#team">Team</a>
+  <a href="#contact">Contact</a>
+  <a href="#order">Order</a>
+</nav>
 
-const languageBtn = document.getElementById("languageBtn");
+<section id="home">
+  <h2>Welcome to FUTURE TECH GLOBAL</h2>
+  <p>Building Tomorrow With Technology</p>
+  <a href="#order">Get Started</a>
+</section>
 
-const translations = {
-  customerName: {
-    en: "Your Full Name",
-    ur: "آپ کا مکمل نام"
-  },
-  companyName: {
-    en: "Company / Business Name",
-    ur: "کمپنی یا کاروبار کا نام"
-  },
-  customerPhone: {
-    en: "Your WhatsApp Number",
-    ur: "آپ کا واٹس ایپ نمبر"
-  },
-  budget: {
-    en: "Your Budget (e.g. PKR 5000)",
-    ur: "آپ کا بجٹ"
-  },
-  projectDetails: {
-    en: "Describe your project (optional)",
-    ur: "اپنے پراجیکٹ کی تفصیل"
-  }
-};
+<section id="about">
+  <h2>About Us</h2>
+  <p>We provide modern technology solutions for businesses and individuals.</p>
+</section>
 
-const serviceTranslations = {
-  "": ["Select a Service", "سروس منتخب کریں"],
-  "Website Development": ["Website Development", "ویب سائٹ ڈویلپمنٹ"],
-  "Software Development": ["Software Development", "سافٹ ویئر ڈویلپمنٹ"],
-  "AI Development": ["AI Development", "مصنوعی ذہانت"],
-  "Graphic Design": ["Graphic Design", "گرافک ڈیزائن"],
-  "Video Editing": ["Video Editing", "ویڈیو ایڈیٹنگ"],
-  "Digital Marketing": ["Digital Marketing", "ڈیجیٹل مارکیٹنگ"],
-  "Other": ["Other", "دیگر"]
-};
+<section id="services">
+  <h2>Our Services</h2>
+  <ul>
+    <li>AI Development</li>
+    <li>Software Development</li>
+    <li>Website Development</li>
+    <li>Video Editing</li>
+    <li>Graphic Design</li>
+    <li>Digital Marketing</li>
+  </ul>
+</section>
 
-function changeLanguage() {
+<section id="team">
+  <h2>Our Team</h2>
+  <p>Creative minds building digital solutions.</p>
+</section>
 
-  currentLanguage = currentLanguage === "en" ? "ur" : "en";
+<section id="order">
+  <h2>Place Your Order</h2>
 
-  const isUrdu = currentLanguage === "ur";
+  <form id="orderForm" class="order-form">
 
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = isUrdu ? "rtl" : "ltr";
+    <input id="customerName" type="text"
+      placeholder="Your Full Name" required>
 
-  document.body.classList.toggle("urdu", isUrdu);
+    <input id="companyName" type="text"
+      placeholder="Company / Business Name">
 
-  document.querySelectorAll("[data-en][data-ur]").forEach(element => {
-    element.textContent = element.dataset[currentLanguage];
-  });
+    <input id="customerPhone" type="tel"
+      placeholder="Your WhatsApp Number" required>
 
-  Object.keys(translations).forEach(id => {
-    const element = document.getElementById(id);
+    <select id="service" required>
+      <option value="">Select a Service</option>
+      <option value="Website Development">Website Development</option>
+      <option value="Software Development">Software Development</option>
+      <option value="AI Development">AI Development</option>
+      <option value="Graphic Design">Graphic Design</option>
+      <option value="Video Editing">Video Editing</option>
+      <option value="Digital Marketing">Digital Marketing</option>
+      <option value="Other">Other</option>
+    </select>
 
-    if (element) {
-      element.placeholder = translations[id][currentLanguage];
-    }
-  });
+    <input id="budget" type="text"
+      placeholder="Your Budget" required>
 
-  const service = document.getElementById("service");
+    <textarea id="projectDetails"
+      placeholder="Describe your project"></textarea>
 
-  if (service) {
-    Array.from(service.options).forEach(option => {
-      const translation = serviceTranslations[option.value];
+    <button type="submit">Send Order on WhatsApp</button>
 
-      if (translation) {
-        option.textContent = translation[isUrdu ? 1 : 0];
-      }
-    });
-  }
+    <p class="order-note">
+      Your order will open in WhatsApp. Press Send to submit it.
+    </p>
 
-  if (languageBtn) {
-    languageBtn.textContent = isUrdu ? "English" : "اردو";
-  }
-}
+  </form>
+</section>
 
-if (languageBtn) {
-  languageBtn.addEventListener("click", changeLanguage);
-}
+<section id="contact">
+  <h2>Contact Us</h2>
 
-// =====================================
-// CURRENT YEAR
-// =====================================
+  <p>Email: umarhussain.swabi80876@gmail.com</p>
 
-const yearElement = document.getElementById("year");
+  <a href="https://wa.me/923299052001">
+    WhatsApp Us
+  </a>
+</section>
 
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+<footer>
+  <p>© <span id="year"></span> FUTURE TECH GLOBAL. All Rights Reserved.</p>
+</footer>
 
-// =====================================
-// WHATSAPP ORDER SYSTEM
-// =====================================
+<script src="script.js"></script>
 
-const orderForm = document.getElementById("orderForm");
-
-if (orderForm) {
-
-  orderForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("customerName").value.trim();
-
-    const company = document.getElementById("companyName").value.trim();
-
-    const phone = document.getElementById("customerPhone").value.trim();
-
-    const service = document.getElementById("service").value;
-
-    const budget = document.getElementById("budget").value.trim();
-
-    const details = document.getElementById("projectDetails").value.trim();
-
-    if (!name || !phone || !service || !budget) {
-
-      alert("Please fill in all required fields.");
-
-      return;
-    }
-
-    const message =
-      "NEW PROJECT ORDER - FUTURE TECH GLOBAL\n\n" +
-      "Name: " + name + "\n" +
-      "Company: " + company + "\n" +
-      "Customer WhatsApp: " + phone + "\n" +
-      "Service: " + service + "\n" +
-      "Budget: " + budget + "\n" +
-      "Project Details: " + details;
-
-    const whatsappURL =
-      "https://wa.me/" +
-      whatsappNumber +
-      "?text=" +
-      encodeURIComponent(message);
-
-    alert("Opening WhatsApp. Please press Send to submit your order.");
-
-    window.location.href = whatsappURL;
-
-  });
-
-} else {
-
-  console.error("ERROR: orderForm was not found!");
-
-}
-
-console.log("FUTURE TECH GLOBAL script.js loaded successfully!");
+</body>
+</html>
