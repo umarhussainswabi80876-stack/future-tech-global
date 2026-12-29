@@ -1,3 +1,4 @@
+```javascript
 // =====================================
 // FUTURE TECH GLOBAL
 // Complete Language & Order System
@@ -8,10 +9,13 @@ const orderForm = document.getElementById("orderForm");
 
 let currentLanguage = "en";
 
-// WhatsApp Business Number
+// WhatsApp Number
 const whatsappNumber = "923299052001";
 
-// Form translations
+// =====================================
+// TRANSLATIONS
+// =====================================
+
 const translations = {
   customerName: {
     en: "Your Full Name",
@@ -35,7 +39,6 @@ const translations = {
   }
 };
 
-// Service translations
 const serviceTranslations = {
   "": {
     en: "Select a Service",
@@ -72,13 +75,12 @@ const serviceTranslations = {
 };
 
 // =====================================
-// LANGUAGE CHANGE FUNCTION
+// LANGUAGE SYSTEM
 // =====================================
 
 function changeLanguage() {
 
-  currentLanguage =
-    currentLanguage === "en" ? "ur" : "en";
+  currentLanguage = currentLanguage === "en" ? "ur" : "en";
 
   const isUrdu = currentLanguage === "ur";
 
@@ -87,94 +89,63 @@ function changeLanguage() {
 
   document.body.classList.toggle("urdu", isUrdu);
 
-  // Translate website text
   document.querySelectorAll("[data-en][data-ur]").forEach(element => {
-
     element.textContent = element.dataset[currentLanguage];
-
   });
 
-  // Translate form placeholders
   Object.keys(translations).forEach(id => {
-
     const element = document.getElementById(id);
 
     if (element) {
-      element.placeholder =
-        translations[id][currentLanguage];
+      element.placeholder = translations[id][currentLanguage];
     }
-
   });
 
-  // Translate service dropdown
   const service = document.getElementById("service");
 
   if (service) {
-
     Array.from(service.options).forEach(option => {
-
       const translation = serviceTranslations[option.value];
 
       if (translation) {
-        option.textContent =
-          translation[currentLanguage];
+        option.textContent = translation[currentLanguage];
       }
-
     });
-
   }
 
-  // Translate email button
-  const emailButton = document.querySelector(
-    'a[href^="mailto:"]'
-  );
+  const emailButton = document.querySelector('a[href^="mailto:"]');
 
   if (emailButton) {
-    emailButton.textContent =
-      isUrdu ? "ای میل کریں" : "Email Us";
+    emailButton.textContent = isUrdu ? "ای میل کریں" : "Email Us";
   }
 
-  // Translate WhatsApp contact button
-  const whatsappButton = document.querySelector(
-    'a[href*="wa.me/"]'
-  );
+  const whatsappButton = document.querySelector('a[href*="wa.me/"]');
 
   if (whatsappButton) {
-    whatsappButton.textContent =
-      isUrdu ? "واٹس ایپ کریں" : "WhatsApp Us";
+    whatsappButton.textContent = isUrdu ? "واٹس ایپ کریں" : "WhatsApp Us";
   }
 
-  // Translate order button
-  const orderButton = document.querySelector(
-    "#orderForm button[type='submit']"
-  );
+  const orderButton = document.querySelector("#orderForm button[type='submit']");
 
   if (orderButton) {
-    orderButton.textContent =
-      isUrdu
-        ? "واٹس ایپ پر آرڈر بھیجیں"
-        : "Send Order on WhatsApp";
+    orderButton.textContent = isUrdu
+      ? "واٹس ایپ پر آرڈر بھیجیں"
+      : "Send Order on WhatsApp";
   }
 
-  // Translate order note
   const orderNote = document.querySelector(".order-note");
 
   if (orderNote) {
-    orderNote.textContent =
-      isUrdu
-        ? "آپ کا آرڈر واٹس ایپ میں کھلے گا۔ آرڈر بھیجنے کے لیے Send دبائیں۔"
-        : "Your WhatsApp app will open with your order details. You must press Send to submit your order.";
+    orderNote.textContent = isUrdu
+      ? "آرڈر واٹس ایپ میں کھلے گا۔ اسے بھیجنے کے لیے Send دبائیں۔"
+      : "Your order will open in WhatsApp. Press Send to submit it.";
   }
 
-  // Language button
   if (languageBtn) {
-    languageBtn.textContent =
-      isUrdu ? "English" : "اردو";
+    languageBtn.textContent = isUrdu ? "English" : "اردو";
   }
-
 }
 
-// Language button click
 if (languageBtn) {
   languageBtn.addEventListener("click", changeLanguage);
 }
@@ -197,58 +168,4 @@ if (orderForm) {
 
   orderForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
-
-    const name =
-      document.getElementById("customerName").value.trim();
-
-    const company =
-      document.getElementById("companyName").value.trim();
-
-    const phone =
-      document.getElementById("customerPhone").value.trim();
-
-    const service =
-      document.getElementById("service").value;
-
-    const budget =
-      document.getElementById("budget").value.trim();
-
-    const details =
-      document.getElementById("projectDetails").value.trim();
-
-    // Check required information
-    if (!name || !phone || !service || !budget) {
-
-      alert(
-        currentLanguage === "ur"
-          ? "براہ کرم تمام ضروری معلومات درج کریں۔"
-          : "Please fill in all required fields."
-      );
-
-      return;
-    }
-
-    // Create order message
-    const message =
-      "NEW PROJECT ORDER - FUTURE TECH GLOBAL\n\n" +
-      "Name: " + name + "\n" +
-      "Company: " + company + "\n" +
-      "Customer WhatsApp: " + phone + "\n" +
-      "Service: " + service + "\n" +
-      "Budget: " + budget + "\n" +
-      "Project Details: " + details;
-
-    // Create WhatsApp URL
-    const whatsappURL =
-      "https://wa.me/" +
-      whatsappNumber +
-      "?text=" +
-      encodeURIComponent(message);
-
-    // Open WhatsApp
-    window.open(whatsappURL, "_blank");
-
-  });
-
-}
+    event
