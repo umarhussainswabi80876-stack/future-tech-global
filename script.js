@@ -1,113 +1,64 @@
 const languageBtn = document.getElementById("languageBtn");
-
 let currentLanguage = "en";
 
 const translations = {
-  customerName: {
-    en: "Your Full Name",
-    ur: "آپ کا مکمل نام"
-  },
-  companyName: {
-    en: "Company / Business Name",
-    ur: "کمپنی یا کاروبار کا نام"
-  },
-  customerPhone: {
-    en: "Your WhatsApp Number",
-    ur: "آپ کا واٹس ایپ نمبر"
-  },
-  budget: {
-    en: "Your Budget (e.g. PKR 5000)",
-    ur: "آپ کا بجٹ (مثلاً 5000 روپے)"
-  },
-  projectDetails: {
-    en: "Describe your project (optional)",
-    ur: "اپنے پراجیکٹ کی تفصیل لکھیں (اختیاری)"
-  }
+  customerName: ["Your Full Name", "آپ کا مکمل نام"],
+  companyName: ["Company / Business Name", "کمپنی یا کاروبار کا نام"],
+  customerPhone: ["Your WhatsApp Number", "آپ کا واٹس ایپ نمبر"],
+  budget: ["Your Budget (e.g. PKR 5000)", "آپ کا بجٹ (مثلاً 5000 روپے)"],
+  projectDetails: ["Describe your project (optional)", "اپنے پراجیکٹ کی تفصیل لکھیں"]
 };
 
-function changeLanguage() {
+const services = [
+  ["Select a Service", "سروس منتخب کریں"],
+  ["Website Development", "ویب سائٹ ڈویلپمنٹ"],
+  ["Software Development", "سافٹ ویئر ڈویلپمنٹ"],
+  ["AI Development", "مصنوعی ذہانت"],
+  ["Graphic Design", "گرافک ڈیزائن"],
+  ["Video Editing", "ویڈیو ایڈیٹنگ"],
+  ["Digital Marketing", "ڈیجیٹل مارکیٹنگ"],
+  ["Other", "دیگر"]
+];
 
+languageBtn.addEventListener("click", function () {
   currentLanguage = currentLanguage === "en" ? "ur" : "en";
+  const urdu = currentLanguage === "ur";
 
   document.documentElement.lang = currentLanguage;
-  document.documentElement.dir =
-    currentLanguage === "ur" ? "rtl" : "ltr";
+  document.documentElement.dir = urdu ? "rtl" : "ltr";
+  document.body.dir = urdu ? "rtl" : "ltr";
 
-  document.body.classList.toggle(
-    "urdu",
-    currentLanguage === "ur"
-  );
-
-  document.querySelectorAll("[data-en][data-ur]").forEach(element => {
-    element.textContent = element.dataset[currentLanguage];
+  document.querySelectorAll("[data-en][data-ur]").forEach(el => {
+    el.textContent = el.dataset[currentLanguage];
   });
 
   Object.keys(translations).forEach(id => {
-    const element = document.getElementById(id);
-
-    if (element) {
-      element.placeholder = translations[id][currentLanguage];
-    }
+    const el = document.getElementById(id);
+    if (el) el.placeholder = translations[id][urdu ? 1 : 0];
   });
 
   const service = document.getElementById("service");
-
   if (service) {
-    const options = service.options;
-
-    const englishOptions = [
-      "Select a Service",
-      "Website Development",
-      "Software Development",
-      "AI Development",
-      "Graphic Design",
-      "Video Editing",
-      "Digital Marketing",
-      "Other"
-    ];
-
-    const urduOptions = [
-      "سروس منتخب کریں",
-      "ویب سائٹ ڈویلپمنٹ",
-      "سافٹ ویئر ڈویلپمنٹ",
-      "مصنوعی ذہانت",
-      "گرافک ڈیزائن",
-      "ویڈیو ایڈیٹنگ",
-      "ڈیجیٹل مارکیٹنگ",
-      "دیگر"
-    ];
-
-    for (let i = 0; i < options.length; i++) {
-      options[i].textContent =
-        currentLanguage === "ur"
-          ? urduOptions[i]
-          : englishOptions[i];
-    }
+    [...service.options].forEach((option, i) => {
+      if (services[i]) option.textContent = services[i][urdu ? 1 : 0];
+    });
   }
 
-  const orderButton = document.querySelector(
-    '#orderForm button[type="submit"]'
-  );
+  const note = document.querySelector(".order-note");
+  if (note) {
+    note.textContent = urdu
+      ? "آپ کا آرڈر واٹس ایپ میں کھلے گا۔ آرڈر بھیجنے کے لیے Send دبائیں۔"
+      : "Your WhatsApp app will open with your order details. You must press Send to submit your order.";
+  }
 
+  const orderButton = document.querySelector("#orderForm button");
   if (orderButton) {
-    orderButton.textContent =
-      currentLanguage === "ur"
-        ? "واٹس ایپ پر آرڈر بھیجیں"
-        : "Send Order on WhatsApp";
+    orderButton.textContent = urdu
+      ? "واٹس ایپ پر آرڈر بھیجیں"
+      : "Send Order on WhatsApp";
   }
 
-  if (languageBtn) {
-    languageBtn.textContent =
-      currentLanguage === "ur" ? "English" : "اردو";
-  }
-}
+  languageBtn.textContent = urdu ? "English" : "اردو";
+});
 
-if (languageBtn) {
-  languageBtn.addEventListener("click", changeLanguage);
-}
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+document.getElementById("year").textContent = new Date().getFullYear();
